@@ -2,7 +2,18 @@
 
 **Status: Next / planned | Stage A / Phase 01**
 
-![Planned read-only management workstation LAB](diagrams/next-lab-topology.png)
+```mermaid
+flowchart TB
+    PC["Management Workstation<br/>Inspect adapters, addressing, routes and DNS"]
+    M["Existing Management Adapter"]
+    W["Separate Workstation Uplink"]
+    R["Recovery Test Adapter<br/>Disabled"]
+    SW["Original Management Switch<br/>Accepted baseline"]
+    PC --- M
+    PC --- W
+    PC -.- R
+    M --- SW
+```
 
 My next technical task is a read-only inventory of the management workstation, its network adapters, addressing and route selection. The previously accepted management switch and working management adapter will be preserved. The temporary recovery adapter was disabled at the preceding LAB closure.
 

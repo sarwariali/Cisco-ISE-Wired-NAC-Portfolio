@@ -1,4 +1,4 @@
-﻿# Cisco ISE Enterprise Engineering Portfolio
+# Cisco ISE Enterprise Engineering Portfolio
 
 **Enterprise Wired NAC | Network Security | Identity Management | Multi-Vendor Infrastructure | Disaster Recovery**
 
@@ -135,56 +135,142 @@ This is my ongoing personal engineering project, focused on hands-on implementat
 
 ## My Enterprise Architecture
 
-![Planned enterprise wired NAC topology](architecture/enterprise-topology.png)
+The following diagram represents my intended enterprise architecture. It includes the initial management infrastructure and planned enterprise network, identity and security services.
 
-This is the planned enterprise architecture, not a claim that every link or security feature is operational. See [architecture and editable diagrams](architecture/README.md).
+```mermaid
+flowchart TB
+    subgraph MGMT["Dedicated Management Infrastructure"]
+        MGMTPC["Management Workstation"]
+        MGMTSW["Management Switch"]
+        MGMTPC --- MGMTSW
+    end
+    subgraph HQ["Headquarters Enterprise Infrastructure"]
+        NX1["Nexus Core 01"]
+        NX2["Nexus Core 02"]
+        SW1["Catalyst Access 01"]
+        SW2["Catalyst Access 02"]
+        ISE["Cisco ISE 3.4 to 3.5"]
+        WIN["Windows Server 2022"]
+        CORP["Corporate Wired Endpoints"]
+        OTHER["Contractor, Guest and MAB Endpoints"]
+        NX1 --- NX2
+        NX1 --- SW1
+        NX1 --- SW2
+        NX2 --- SW1
+        NX2 --- SW2
+        SW1 --- ISE
+        SW1 --- WIN
+        SW1 --- CORP
+        SW2 --- OTHER
+    end
+    subgraph SECURITY["Enterprise Security Infrastructure"]
+        FTD["Cisco FTD and FDM"]
+        PA["Palo Alto Firewall"]
+        FGT["FortiGate Firewall"]
+    end
+    subgraph EXTERNAL["WAN and Remote Connectivity"]
+        WAN["Simulated Internet and ISP"]
+        C8K["Branch Catalyst 8000V"]
+        BRANCH["Branch LAN"]
+        REMOTE["Remote Windows 11 Endpoint"]
+    end
+    MGMTSW -.-> NX1
+    MGMTSW -.-> NX2
+    MGMTSW -.-> FTD
+    MGMTSW -.-> PA
+    MGMTSW -.-> FGT
+    NX1 --- FTD
+    NX2 --- PA
+    FGT --- HQ
+    FTD --- WAN
+    PA --- WAN
+    WAN --- C8K
+    C8K --- BRANCH
+    REMOTE -.->|"Planned Secure Client VPN"| WAN
+    PA -.->|"Planned Site-to-Site IPsec"| C8K
+```
+
+[Detailed architecture and management diagrams](architecture/README.md)
+
+## Implementation Stage Lifecycle
+
+```mermaid
+flowchart TD
+    A["Stage A - Network Underlay and Foundation"]
+    B["Stage B - Windows Server and Cisco ISE"]
+    C["Stage C - Firewalls and Remote Connectivity"]
+    D["Stage D - ISE Security Policies"]
+    E["Stage E - Upgrade and Migration"]
+    F["Final Enterprise Acceptance"]
+    A --> GA{"Stage A Accepted?"}
+    GA -->|"Yes"| B
+    GA -->|"No"| A
+    B --> GB{"Stage B Accepted?"}
+    GB -->|"Yes"| C
+    GB -->|"No"| B
+    C --> GC{"Stage C Accepted?"}
+    GC -->|"Yes"| D
+    GC -->|"No"| C
+    D --> GD{"Stage D Accepted?"}
+    GD -->|"Yes"| E
+    GD -->|"No"| D
+    E --> GE{"Migration Accepted?"}
+    GE -->|"Yes"| F
+    GE -->|"No"| E
+```
 
 ## Current Stage and LAB Progress
 
-![Stage A current progress](architecture/stage-a-progress.png)
+```mermaid
+flowchart TD
+    A["Stage A - Infrastructure Foundation<br/>1 of 107 LABs accepted"]
+    A --> P1["Phase 01 - Inventory and Recovery<br/>1 of 21 accepted - Current"]
+    P1 --> P2["Phase 02 - Physical and Management Connectivity<br/>0 of 17 accepted"]
+    P2 --> P3["Phase 03 - VLANs and Layer 2<br/>0 of 22 accepted"]
+    P3 --> P4["Phase 04 - Layer 3 and Routing<br/>0 of 21 accepted"]
+    P4 --> P5["Phase 05 - Nexus vPC and Resilience<br/>0 of 26 accepted"]
+    P1 --> L1["A01-LAB-01 - Management Switch<br/>Accepted"]
+    L1 --> L2["A01-LAB-02 - Management Workstation<br/>Next - Read-only Discovery"]
+```
 
 Stage A: 1/107 accepted. Phase 01: 1/21 accepted.
 
 | LAB | Status | Technical content |
 |---|---|---|
-| A01-LAB-01 | Accepted | [Configuration examples, troubleshooting, recovery, verification, Word and PDF runbooks](LABs/Stage-A/Phase-01/A01-LAB-01/README.md) |
+| A01-LAB-01 | Accepted | [Configuration examples, troubleshooting, recovery, verification and Word runbook](LABs/Stage-A/Phase-01/A01-LAB-01/README.md) |
 | A01-LAB-02 | Next / planned | [Read-only management workstation inventory and LAB diagram](LABs/Stage-A/Phase-01/A01-LAB-02/README.md) |
 
 ### Completed LAB recovery topology
 
-![A01-LAB-01 accepted recovery case study](LABs/Stage-A/Phase-01/A01-LAB-01/diagrams/management-recovery.png)
+```mermaid
+flowchart TB
+    PC["Management Workstation"]
+    subgraph BASE["Original Management Infrastructure"]
+        O["Original Management Switch<br/>Working baseline retained"]
+    end
+    subgraph TEST["Isolated Recovery Environment"]
+        R["Independent Recovery Switch<br/>Tested, stopped and disconnected"]
+    end
+    V["Protected Configuration Archive<br/>Integrity verified"]
+    PC ---|"Original management path"| O
+    PC -.-|"Temporary test path - disconnected"| R
+    O -->|"Capture"| V
+    V -->|"Reconstruction"| R
+```
 
 ### Current technical LAB topology
 
-![A01-LAB-02 planned management workstation discovery](LABs/Stage-A/Phase-01/A01-LAB-02/diagrams/next-lab-topology.png)
+```mermaid
+flowchart TB
+    PC["Management Workstation<br/>Inspect adapters, addressing, routes and DNS"]
+    M["Existing Management Adapter"]
+    W["Separate Workstation Uplink"]
+    R["Recovery Test Adapter<br/>Disabled"]
+    SW["Original Management Switch<br/>Accepted baseline"]
+    PC --- M
+    PC --- W
+    PC -.- R
+    M --- SW
+```
 
-Public examples use sanitized documentation values. Actual recovery archives, credentials, and operational configurations are excluded.
-
-
-## My Enterprise Architecture
-
-![Planned enterprise wired NAC topology](architecture/enterprise-topology.png)
-
-This is the planned enterprise architecture, not a claim that every link or security feature is operational. See [architecture and editable diagrams](architecture/README.md).
-
-## Current Stage and LAB Progress
-
-![Stage A current progress](architecture/stage-a-progress.png)
-
-Stage A: 1/107 accepted. Phase 01: 1/21 accepted.
-
-| LAB | Status | Technical content |
-|---|---|---|
-| A01-LAB-01 | Accepted | [Configuration examples, troubleshooting, recovery, verification, Word and PDF runbooks](LABs/Stage-A/Phase-01/A01-LAB-01/README.md) |
-| A01-LAB-02 | Next / planned | [Read-only management workstation inventory and LAB diagram](LABs/Stage-A/Phase-01/A01-LAB-02/README.md) |
-
-### Completed LAB recovery topology
-
-![A01-LAB-01 accepted recovery case study](LABs/Stage-A/Phase-01/A01-LAB-01/diagrams/management-recovery.png)
-
-### Current technical LAB topology
-
-![A01-LAB-02 planned management workstation discovery](LABs/Stage-A/Phase-01/A01-LAB-02/diagrams/next-lab-topology.png)
-
-Public examples use sanitized documentation values. Actual recovery archives, credentials, and operational configurations are excluded.
-
+Configuration examples use sanitized documentation values. Actual recovery archives, credentials and operational configurations are excluded.

@@ -1,5 +1,0 @@
-digraph G {
-graph [bgcolor="white", pad="0.22", fontname="DejaVu Sans", fontsize=16, labelloc=t, nodesep=.28, ranksep=.48]; node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#34556B", fillcolor="#F1F6FA", margin=".16,.12"]; edge [color="#527284", fontname="DejaVu Sans", fontsize=10, arrowsize=.65];
-rankdir=TB; label="A01-LAB-01 | Accepted recovery case study"; PC[label="Management workstation"]; O[label="Original management switch\nWorking baseline retained",fillcolor="#D8EDE0"]; R[label="Independent recovery switch\nTested; stopped and disconnected",fillcolor="#FFF0D5"]; V[label="Protected configuration archive\nIntegrity validation",fillcolor="#E9E1F4"]; PC->O[dir=none,label="Original management path"]; PC->R[style=dashed,dir=none,label="Temporary isolated test path"]; O->V[label="Capture"]; V->R[label="Reconstruction"]; {rank=same;O;R;}
-
-}
