@@ -132,4 +132,4 @@ I distinguish planned technologies from completed and verified implementations.
 
 Through this project, I am strengthening my practical capabilities in enterprise network engineering, network security, identity management, network automation, infrastructure troubleshooting, and operational resilience.
 
-This is my ongoing personal engineering project. I use technical references and AI-assisted planning and documentation to support my hands-on implementation, verification, and learning.
+This is my ongoing personal engineering project, focused on hands-on implementation, enterprise architecture, technical troubleshooting, security integration, configuration management, and disaster recovery. I continuously develop, test, validate, and document my work in accordance with industry best practices and vendor technical standards.
