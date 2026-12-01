@@ -1,4 +1,4 @@
-# A01-LAB-01 — Management Switch Inventory, Backup and Recovery
+﻿# A01-LAB-01 — Management Switch Inventory, Backup and Recovery
 
 **Status: Accepted | Stage A / Phase 01**
 
@@ -28,7 +28,8 @@ The configuration example is a sanitized reconstruction using documentation-only
 | Verification | [Commands and actual acceptance summary](verification/README.md) |
 | Troubleshooting | [Symptoms, checks and recovery decisions](troubleshooting/README.md) |
 | Recovery | [Backup, reconstruction and rollback](recovery/README.md) |
-| Detailed Word runbook | [DOCX](documentation/A01-LAB-01--Runbook.docx) |
+| Technical LAB runbook | [View or Download PDF](documentation/A01-LAB-01--Runbook.pdf) |
 | Editable diagram | [Mermaid topology](diagrams/management-recovery.md) |
 
 Next LAB: [A01-LAB-02 — Management workstation inventory](../A01-LAB-02/README.md) (planned, not accepted).
+

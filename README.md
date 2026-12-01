@@ -1,4 +1,4 @@
-# Cisco ISE Enterprise Engineering Portfolio
+﻿# Cisco ISE Enterprise Engineering Portfolio
 
 **Enterprise Wired NAC | Network Security | Identity Management | Multi-Vendor Infrastructure | Disaster Recovery**
 
@@ -44,7 +44,7 @@ This portfolio showcases selected examples of my personal engineering work, hand
 
 ## Technologies and Engineering Domains
 
-### Enterprise Networking
+### Enterprise LAB Networking
 
 - Cisco Nexus and Catalyst
 - VLANs, STP, LACP and vPC
@@ -86,7 +86,7 @@ This portfolio showcases selected examples of my personal engineering work, hand
 
 These technologies represent my planned project scope. Advanced features are subject to platform support, licensing, and available LAB resources.
 
-## My Engineering Methodology
+## My Engineering LAB Methodology
 
 1. Requirements analysis and technical design.
 2. Infrastructure discovery and baseline assessment.
@@ -133,7 +133,7 @@ Through this project, I am strengthening my practical capabilities in enterprise
 
 This is my ongoing personal engineering project, focused on hands-on implementation, enterprise architecture, technical troubleshooting, security integration, configuration management, and disaster recovery. I continuously develop, test, validate, and document my work in accordance with industry best practices and vendor technical standards.
 
-## My Enterprise Architecture
+## My Enterprise Architecture LAB
 
 The following diagram represents my intended enterprise architecture. It includes the initial management infrastructure and planned enterprise network, identity and security services.
 
@@ -237,7 +237,7 @@ Stage A: 1/107 accepted. Phase 01: 1/21 accepted.
 
 | LAB | Status | Technical content |
 |---|---|---|
-| A01-LAB-01 | Accepted | [Configuration examples, troubleshooting, recovery, verification and Word runbook](LABs/Stage-A/Phase-01/A01-LAB-01/README.md) |
+| A01-LAB-01 | Accepted | [Configuration examples, troubleshooting, recovery, verification and LAB runbook](LABs/Stage-A/Phase-01/A01-LAB-01/README.md) |
 | A01-LAB-02 | Next / planned | [Read-only management workstation inventory and LAB diagram](LABs/Stage-A/Phase-01/A01-LAB-02/README.md) |
 
 ### Completed LAB recovery topology
@@ -274,3 +274,4 @@ flowchart TB
 ```
 
 Configuration examples use sanitized documentation values. Actual recovery archives, credentials and operational configurations are excluded.
+
