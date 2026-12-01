@@ -1,0 +1,4 @@
+digraph G {
+graph [bgcolor="white", pad="0.22", fontname="DejaVu Sans", fontsize=16, labelloc=t, nodesep=.28, ranksep=.48]; node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#34556B", fillcolor="#F1F6FA", margin=".16,.12"]; edge [color="#527284", fontname="DejaVu Sans", fontsize=10, arrowsize=.65];
+rankdir=TB; label="A01-LAB-02 | Next LAB — read-only inventory (planned)"; PC[label="Management workstation\nInspect NICs, IPs, routes and DNS",fillcolor="#FFF0D5"]; M[label="Existing management adapter\nPreserve working path"]; W[label="Separate workstation uplink\nPreserve existing access"]; R[label="Recovery-test adapter\nDisabled at previous LAB closure",fillcolor="#F3F4F6"]; SW[label="Original management switch\nAccepted baseline",fillcolor="#D8EDE0"]; PC->M;PC->W;PC->R[style=dashed,label="Inventory only"]; M->SW[dir=none]; {rank=same;M;W;R;} 
+}

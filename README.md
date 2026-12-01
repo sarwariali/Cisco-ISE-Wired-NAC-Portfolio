@@ -103,7 +103,6 @@ These technologies represent my planned project scope. Advanced features are sub
 
 **Status: Completed and Accepted**
 
-**Acceptance Date: November 30, 2026**
 
 My first accepted LAB covered:
 
@@ -133,3 +132,59 @@ I distinguish planned technologies from completed and verified implementations.
 Through this project, I am strengthening my practical capabilities in enterprise network engineering, network security, identity management, network automation, infrastructure troubleshooting, and operational resilience.
 
 This is my ongoing personal engineering project, focused on hands-on implementation, enterprise architecture, technical troubleshooting, security integration, configuration management, and disaster recovery. I continuously develop, test, validate, and document my work in accordance with industry best practices and vendor technical standards.
+
+## My Enterprise Architecture
+
+![Planned enterprise wired NAC topology](architecture/enterprise-topology.png)
+
+This is the planned enterprise architecture, not a claim that every link or security feature is operational. See [architecture and editable diagrams](architecture/README.md).
+
+## Current Stage and LAB Progress
+
+![Stage A current progress](architecture/stage-a-progress.png)
+
+Stage A: 1/107 accepted. Phase 01: 1/21 accepted.
+
+| LAB | Status | Technical content |
+|---|---|---|
+| A01-LAB-01 | Accepted | [Configuration examples, troubleshooting, recovery, verification, Word and PDF runbooks](LABs/Stage-A/Phase-01/A01-LAB-01/README.md) |
+| A01-LAB-02 | Next / planned | [Read-only management workstation inventory and LAB diagram](LABs/Stage-A/Phase-01/A01-LAB-02/README.md) |
+
+### Completed LAB recovery topology
+
+![A01-LAB-01 accepted recovery case study](LABs/Stage-A/Phase-01/A01-LAB-01/diagrams/management-recovery.png)
+
+### Current technical LAB topology
+
+![A01-LAB-02 planned management workstation discovery](LABs/Stage-A/Phase-01/A01-LAB-02/diagrams/next-lab-topology.png)
+
+Public examples use sanitized documentation values. Actual recovery archives, credentials, and operational configurations are excluded.
+
+
+## My Enterprise Architecture
+
+![Planned enterprise wired NAC topology](architecture/enterprise-topology.png)
+
+This is the planned enterprise architecture, not a claim that every link or security feature is operational. See [architecture and editable diagrams](architecture/README.md).
+
+## Current Stage and LAB Progress
+
+![Stage A current progress](architecture/stage-a-progress.png)
+
+Stage A: 1/107 accepted. Phase 01: 1/21 accepted.
+
+| LAB | Status | Technical content |
+|---|---|---|
+| A01-LAB-01 | Accepted | [Configuration examples, troubleshooting, recovery, verification, Word and PDF runbooks](LABs/Stage-A/Phase-01/A01-LAB-01/README.md) |
+| A01-LAB-02 | Next / planned | [Read-only management workstation inventory and LAB diagram](LABs/Stage-A/Phase-01/A01-LAB-02/README.md) |
+
+### Completed LAB recovery topology
+
+![A01-LAB-01 accepted recovery case study](LABs/Stage-A/Phase-01/A01-LAB-01/diagrams/management-recovery.png)
+
+### Current technical LAB topology
+
+![A01-LAB-02 planned management workstation discovery](LABs/Stage-A/Phase-01/A01-LAB-02/diagrams/next-lab-topology.png)
+
+Public examples use sanitized documentation values. Actual recovery archives, credentials, and operational configurations are excluded.
+

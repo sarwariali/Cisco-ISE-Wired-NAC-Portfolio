@@ -1,0 +1,6 @@
+digraph G {
+graph [bgcolor="white", pad="0.22", fontname="DejaVu Sans", fontsize=16, labelloc=t, nodesep=.28, ranksep=.48]; node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#34556B", fillcolor="#F1F6FA", margin=".16,.12"]; edge [color="#527284", fontname="DejaVu Sans", fontsize=10, arrowsize=.65];
+rankdir=TB; label="Stage A | Infrastructure foundation | 1 of 107 LABs accepted";
+P1[label="Phase 01 | Inventory and recovery\n1 / 21 accepted — current",fillcolor="#D8EDE0",color="#24734A",penwidth=2]; P2[label="Phase 02 | Physical and management connectivity\n0 / 17 accepted"]; P3[label="Phase 03 | VLANs and Layer 2\n0 / 22 accepted"]; P4[label="Phase 04 | Layer 3 and routing\n0 / 21 accepted"]; P5[label="Phase 05 | Nexus vPC and resilience\n0 / 26 accepted"]; P1->P2->P3->P4->P5; L1[label="A01-LAB-01 | Management switch\nAccepted",fillcolor="#D8EDE0"]; L2[label="A01-LAB-02 | Management workstation\nNext — read-only inventory",fillcolor="#FFF0D5",color="#A66B1B"]; P1->L1[style=dashed]; L1->L2; {rank=same; P2;L1;} {rank=same;P3;L2;}
+
+}
