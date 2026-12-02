@@ -1,4 +1,4 @@
-﻿# Cisco ISE Enterprise Engineering Portfolio
+# Cisco ISE Enterprise Engineering Portfolio
 
 **Enterprise Wired NAC | Network Security | Identity Management | Multi-Vendor Infrastructure | Disaster Recovery**
 
@@ -16,6 +16,23 @@ I am designing and building a multi-vendor enterprise network security environme
 My objective is to develop practical engineering expertise in enterprise networking, identity-based access control, certificate-based authentication, network segmentation, infrastructure resilience, troubleshooting, and disaster recovery.
 
 This portfolio showcases selected examples of my personal engineering work, hands-on implementations, technical designs, and verified project milestones.
+
+## Quick Navigation
+
+| Completed engineering LAB | Read online | View or download runbook |
+|---|---|---|
+| A01-LAB-01 - Management switch inventory, backup and recovery | [Configurations, verification and troubleshooting](LABs/Stage-A/Phase-01/A01-LAB-01/README.md) | [PDF](LABs/Stage-A/Phase-01/A01-LAB-01/documentation/A01-LAB-01--Runbook.pdf) |
+| A01-LAB-02 - Management workstation inventory and backup | [Technical procedures and acceptance](LABs/Stage-A/Phase-01/A01-LAB-02/README.md) | Detailed runbook retained privately |
+
+[Architecture and Mermaid diagrams](architecture/README.md) | [Engineering roadmap](#my-engineering-roadmap) | [Current stage and LAB progress](#current-stage-and-lab-progress)
+
+## My Original PNETLab LAB Topology
+
+This is my original virtual LAB environment, including enterprise switching, identity services, multi-vendor firewalls, WAN and branch connectivity. The screenshot records virtual wiring and device state, not end-to-end acceptance. Wireless equipment shown is outside the current wired NAC scope. Management uplink addresses are concealed.
+
+[![My Original PNETLab LAB Topology](architecture/PNETLab-Enterprise-LAB.png)](architecture/PNETLab-Enterprise-LAB.png)
+
+[View full-resolution LAB topology](architecture/PNETLab-Enterprise-LAB.png)
 
 ## Project Overview
 
@@ -117,7 +134,7 @@ My first accepted LAB covered:
 
 ### A01-LAB-02 - Management Workstation Inventory and Configuration Backup
 
-**Status: Completed and Accepted — December 1, 2026**
+**Status: Completed and Accepted**
 
 - Read-only Windows, network adapter and routing inventory.
 - Management connectivity and forwarding baseline verification.
@@ -147,59 +164,54 @@ This is my ongoing personal engineering project, focused on hands-on implementat
 
 ## My Enterprise Architecture LAB
 
-The following diagram represents my intended enterprise architecture. It includes the initial management infrastructure and planned enterprise network, identity and security services.
+The following logical diagram follows the original PNETLab device layout and visible wired connections. Planned vPC and VPN relationships are not represented as operationally accepted. Exact forwarding paths and policies remain subject to individual LAB validation.
 
 ```mermaid
+%%{init: {"htmlLabels":false,"flowchart":{"htmlLabels":false,"nodeSpacing":42,"rankSpacing":45,"padding":20,"wrappingWidth":220}}}%%
 flowchart TB
-    subgraph MGMT["Dedicated Management Infrastructure"]
-        MGMTPC["Management Workstation"]
-        MGMTSW["Management Switch"]
-        MGMTPC --- MGMTSW
+    subgraph MGMT["Dedicated Management"]
+        PC["MGMT-PC"] --- MSW["ISE-MGMT-SW"]
     end
-    subgraph HQ["Headquarters Enterprise Infrastructure"]
-        NX1["Nexus Core 01"]
-        NX2["Nexus Core 02"]
-        SW1["Catalyst Access 01"]
-        SW2["Catalyst Access 02"]
-        ISE["Cisco ISE 3.4 to 3.5"]
-        WIN["Windows Server 2022"]
-        CORP["Corporate Wired Endpoints"]
-        OTHER["Contractor, Guest and MAB Endpoints"]
-        NX1 --- NX2
-        NX1 --- SW1
-        NX1 --- SW2
-        NX2 --- SW1
-        NX2 --- SW2
-        SW1 --- ISE
-        SW1 --- WIN
-        SW1 --- CORP
-        SW2 --- OTHER
+    subgraph HQ["HQ Enterprise LAB"]
+        C1["NXOS-9500v-1"] ---|"vPC planned"| C2["NXOS-9500v-2"]
+        A1["C9K-UADP-01"]
+        A2["C9K-UADP-02"]
+        C1 --- A1
+        C1 --- A2
+        C2 --- A1
+        C2 --- A2
+        A1 --- ISE["Cisco ISE 3.4.0"]
+        A1 --- WIN["Win-SRV-2022"]
+        A2 --- CORP["Windows wired<br/>endpoints"]
+        A2 --- LINUX["Linux_Server-24"]
+        A2 --- MAB["Android_Tablet"]
     end
-    subgraph SECURITY["Enterprise Security Infrastructure"]
-        FTD["Cisco FTD and FDM"]
-        PA["Palo Alto Firewall"]
-        FGT["FortiGate Firewall"]
+    subgraph SEC["Enterprise Firewalls"]
+        FTD["Cisco_FTD"]
+        PA["PaloAlto_FW"]
+        FG["Fortinet_FW"]
     end
-    subgraph EXTERNAL["WAN and Remote Connectivity"]
-        WAN["Simulated Internet and ISP"]
-        C8K["Branch Catalyst 8000V"]
-        BRANCH["Branch LAN"]
-        REMOTE["Remote Windows 11 Endpoint"]
+    subgraph WAN["WAN and Branch LAB"]
+        INT["Simulated<br/>Internet"]
+        XR["xrv9k-ISP"]
+        BR["C8K-Branch"] --- BSW["C9K-SW-Branch"]
+        BSW --- BPC["Branch wired<br/>endpoints"]
+        REM["Remote_Employee_<br/>Win11"] --- INT
+        XR --- BR
     end
-    MGMTSW -.-> NX1
-    MGMTSW -.-> NX2
-    MGMTSW -.-> FTD
-    MGMTSW -.-> PA
-    MGMTSW -.-> FGT
-    NX1 --- FTD
-    NX2 --- PA
-    FGT --- HQ
-    FTD --- WAN
-    PA --- WAN
-    WAN --- C8K
-    C8K --- BRANCH
-    REMOTE -.->|"Planned Secure Client VPN"| WAN
-    PA -.->|"Planned Site-to-Site IPsec"| C8K
+    MSW -.- C1
+    MSW -.- C2
+    MSW -.- FTD
+    MSW -.- PA
+    MSW -.- FG
+    C1 --- FTD
+    C2 --- PA
+    C1 --- FG
+    C2 --- FG
+    FTD --- INT
+    PA --- XR
+    REM -.->|"Planned VPN"| FTD
+    PA -.->|"Planned IPsec"| BR
 ```
 
 [Detailed architecture and management diagrams](architecture/README.md)
@@ -207,13 +219,14 @@ flowchart TB
 ## Implementation Stage Lifecycle
 
 ```mermaid
+%%{init: {"htmlLabels":false,"flowchart":{"htmlLabels":false,"nodeSpacing":42,"rankSpacing":45,"padding":20,"wrappingWidth":220}}}%%
 flowchart TD
-    A["Stage A - Network Underlay and Foundation"]
-    B["Stage B - Windows Server and Cisco ISE"]
-    C["Stage C - Firewalls and Remote Connectivity"]
-    D["Stage D - ISE Security Policies"]
-    E["Stage E - Upgrade and Migration"]
-    F["Final Enterprise Acceptance"]
+    A["Stage A - Network<br/>Underlay and<br/>Foundation"]
+    B["Stage B - Windows<br/>Server and Cisco ISE"]
+    C["Stage C - Firewalls<br/>and Remote<br/>Connectivity"]
+    D["Stage D - ISE Security<br/>Policies"]
+    E["Stage E - Upgrade and<br/>Migration"]
+    F["Final Enterprise<br/>Acceptance"]
     A --> GA{"Stage A Accepted?"}
     GA -->|"Yes"| B
     GA -->|"No"| A
@@ -234,38 +247,40 @@ flowchart TD
 ## Current Stage and LAB Progress
 
 ```mermaid
+%%{init: {"htmlLabels":false,"flowchart":{"htmlLabels":false,"nodeSpacing":42,"rankSpacing":45,"padding":20,"wrappingWidth":220}}}%%
 flowchart TD
-    A["Stage A - Infrastructure Foundation<br/>2 of 107 LABs accepted"]
-    A --> P1["Phase 01 - Inventory and Recovery<br/>2 of 21 accepted - Current"]
-    P1 --> P2["Phase 02 - Physical and Management Connectivity<br/>0 of 17 accepted"]
-    P2 --> P3["Phase 03 - VLANs and Layer 2<br/>0 of 22 accepted"]
-    P3 --> P4["Phase 04 - Layer 3 and Routing<br/>0 of 21 accepted"]
-    P4 --> P5["Phase 05 - Nexus vPC and Resilience<br/>0 of 26 accepted"]
-    P1 --> L1["A01-LAB-01 - Management Switch<br/>Accepted"]
-    L1 --> L2["A01-LAB-02 - Management Workstation<br/>Accepted"]
-    L2 --> L3["A01-LAB-03 - Nexus Core Switch<br/>Next - Read-only Discovery"]
+    A["Stage A -<br/>Infrastructure<br/>Foundation<br/>2 of 107 LABs accepted"]
+    A --> P1["Phase 01 - Inventory<br/>and Recovery<br/>2 of 21 accepted -<br/>Current"]
+    P1 --> P2["Phase 02 - Physical<br/>and Management<br/>Connectivity<br/>0 of 17 accepted"]
+    P2 --> P3["Phase 03 - VLANs and<br/>Layer 2<br/>0 of 22 accepted"]
+    P3 --> P4["Phase 04 - Layer 3 and<br/>Routing<br/>0 of 21 accepted"]
+    P4 --> P5["Phase 05 - Nexus vPC<br/>and Resilience<br/>0 of 26 accepted"]
+    P1 --> L1["A01-LAB-01 -<br/>Management Switch<br/>Accepted"]
+    L1 --> L2["A01-LAB-02 -<br/>Management Workstation<br/>Accepted"]
+    L2 --> L3["A01-LAB-03 - Nexus<br/>Core Switch<br/>Next - Read-only<br/>Discovery"]
 ```
 
-Stage A: **2/107 accepted (1.87%)**. Phase 01: **2/21 accepted (9.52%)**. Project: **2/387 accepted (0.52%)**. Updated December 1, 2026.
+Stage A: **2/107 accepted (1.87%)**. Phase 01: **2/21 accepted (9.52%)**. Project: **2/387 accepted (0.52%)**.
 
 | LAB | Status | Technical content |
 |---|---|---|
 | A01-LAB-01 | Accepted | [Configuration examples, troubleshooting, recovery, verification and LAB runbook](LABs/Stage-A/Phase-01/A01-LAB-01/README.md) |
-| A01-LAB-02 | Accepted | [Management workstation inventory, backup verification and engineering lessons](LABs/Stage-A/Phase-01/A01-LAB-02/README.md) |
+| A01-LAB-02 | Accepted | [Management workstation inventory, backup verification and LAB runbook](LABs/Stage-A/Phase-01/A01-LAB-02/README.md) |
 | A01-LAB-03 | Next / planned | Nexus core-switch inventory and protected backup |
 
 ### Completed LAB recovery topology
 
 ```mermaid
+%%{init: {"htmlLabels":false,"flowchart":{"htmlLabels":false,"nodeSpacing":42,"rankSpacing":45,"padding":20,"wrappingWidth":220}}}%%
 flowchart TB
     PC["Management Workstation"]
-    subgraph BASE["Original Management Infrastructure"]
-        O["Original Management Switch<br/>Working baseline retained"]
+    subgraph BASE["Original Management<br/>Infrastructure"]
+        O["Original Management<br/>Switch<br/>Working baseline<br/>retained"]
     end
-    subgraph TEST["Isolated Recovery Environment"]
-        R["Independent Recovery Switch<br/>Tested, stopped and disconnected"]
+    subgraph TEST["Isolated Recovery<br/>Environment"]
+        R["Independent Recovery<br/>Switch<br/>Tested, stopped and<br/>disconnected"]
     end
-    V["Protected Configuration Archive<br/>Integrity verified"]
+    V["Protected<br/>Configuration Archive<br/>Integrity verified"]
     PC ---|"Original management path"| O
     PC -.-|"Temporary test path - disconnected"| R
     O -->|"Capture"| V
@@ -275,12 +290,13 @@ flowchart TB
 ### Accepted management workstation topology
 
 ```mermaid
+%%{init: {"htmlLabels":false,"flowchart":{"htmlLabels":false,"nodeSpacing":42,"rankSpacing":45,"padding":20,"wrappingWidth":220}}}%%
 flowchart TB
-    PC["Management Workstation<br/>Audited adapters, addressing, routes and DNS"]
-    M["Existing Management Adapter"]
-    W["Separate Workstation Uplink"]
+    PC["Management Workstation<br/>Audited adapters,<br/>addressing and routes"]
+    M["Existing Management<br/>Adapter"]
+    W["Separate Workstation<br/>Uplink"]
     R["Recovery Test Adapter<br/>Isolated"]
-    SW["Original Management Switch<br/>Accepted baseline"]
+    SW["Original Management<br/>Switch<br/>Accepted baseline"]
     PC --- M
     PC --- W
     PC -.- R
@@ -288,13 +304,3 @@ flowchart TB
 ```
 
 Configuration examples use sanitized documentation values. Actual recovery archives, credentials and operational configurations are excluded.
-
-
-## My Original PNETLab LAB Topology
-
-This is my original PNETLab enterprise LAB environment, including management infrastructure, enterprise switching, identity services, multi-vendor firewalls, WAN and branch connectivity. Wireless components shown are outside the current wired NAC implementation scope.
-
-![My Original PNETLab LAB Topology](architecture/PNETLab-Enterprise-LAB.png)
-
-[View full-resolution LAB topology](architecture/PNETLab-Enterprise-LAB.png)
-

@@ -1,21 +1,32 @@
 # A01-LAB-02 — Management Workstation Inventory and Configuration Backup
 
-**Status: Completed and Accepted | December 1, 2026 | Stage A / Phase 01**
+**Status: Completed and Accepted | Stage A / Phase 01**
+
+## Technical LAB Runbook
+
+Detailed runbook retained privately. The document includes read-only PowerShell discovery, route selection, configuration capture, archive testing, integrity verification, troubleshooting and scoped recovery procedures.
+
+### Original PNETLab LAB Detail
+
+![Management workstation and management switch](../../../../architecture/PNETLab-Management-LAB.png)
+
+The screenshot detail identifies the original management path. The adjacent Nexus device is context for the next LAB; its inventory is not claimed accepted here.
 
 ## Engineering objectives
 
-I audited the virtual Windows management workstation, its adapter mapping, route selection, security-service baseline and administrative tools without changing the working network. This laboratory builds on the accepted management-switch baseline from A01-LAB-01.
+I audited the virtual Windows management workstation, its adapter mapping, route selection, security-service baseline and administrative tools without changing the working network. This LAB builds on the accepted management-switch baseline from A01-LAB-01.
 
 ## Sanitized functional diagram
 
 ```mermaid
+%%{init: {"htmlLabels":false,"flowchart":{"htmlLabels":false,"nodeSpacing":42,"rankSpacing":45,"padding":20,"wrappingWidth":220}}}%%
 flowchart TB
-    PC["Virtual management workstation"] --- M["Dedicated management adapter"]
-    PC --- W["Separate remote-administration path"]
-    M --- SW["Accepted management switch"]
-    PC --> A["Encrypted configuration archive"]
-    A --> H["Authorized off-VM transfer"]
-    H --> V["Protected versioned backup storage"]
+    PC["Virtual management<br/>workstation"] --- M["Dedicated management<br/>adapter"]
+    PC --- W["Separate<br/>remote-administration<br/>path"]
+    M --- SW["Accepted management<br/>switch"]
+    PC --> A["Encrypted<br/>configuration archive"]
+    A --> H["Authorized off-VM<br/>transfer"]
+    H --> V["Protected versioned<br/>backup storage"]
 ```
 
 ## Implementation and verification
@@ -46,4 +57,4 @@ flowchart TB
 
 No live Windows restoration or independent extracted-file hash comparison was performed. Off-VM backup retention was confirmed; its hash was not independently tested. Platform lifecycle, time synchronization, DNS, network bridging and effective firewall policy remain deferred review items. This is an educational configuration inventory and backup milestone, not a production security certification or complete system image.
 
-Next: A01-LAB-03 — Nexus core-switch inventory and protected configuration backup. The next laboratory has not started.
+Next: A01-LAB-03 — Nexus core-switch inventory and protected configuration backup. The next LAB has not started.

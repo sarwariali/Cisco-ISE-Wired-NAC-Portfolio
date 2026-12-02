@@ -1,58 +1,53 @@
 # My Enterprise LAB Architecture
 
-The following diagram represents my intended enterprise architecture, including planned components. Exact forwarding paths, addressing, interface assignments and security policies remain subject to LAB validation.
+[View my original PNETLab LAB topology](PNETLab-Enterprise-LAB.png). The logical diagram follows the visible wired topology and identifies planned relationships. Exact forwarding paths and security policies remain subject to LAB validation.
 
 ```mermaid
+%%{init: {"htmlLabels":false,"flowchart":{"htmlLabels":false,"nodeSpacing":42,"rankSpacing":45,"padding":20,"wrappingWidth":220}}}%%
 flowchart TB
-    subgraph MGMT["Dedicated Management Infrastructure"]
-        MGMTPC["Management Workstation"]
-        MGMTSW["Management Switch"]
-        MGMTPC --- MGMTSW
+    subgraph MGMT["Dedicated Management"]
+        PC["MGMT-PC"] --- MSW["ISE-MGMT-SW"]
     end
-    subgraph HQ["Headquarters Enterprise Infrastructure"]
-        NX1["Nexus Core 01"]
-        NX2["Nexus Core 02"]
-        SW1["Catalyst Access 01"]
-        SW2["Catalyst Access 02"]
-        ISE["Cisco ISE 3.4 to 3.5"]
-        WIN["Windows Server 2022"]
-        CORP["Corporate Wired Endpoints"]
-        OTHER["Contractor, Guest and MAB Endpoints"]
-        NX1 --- NX2
-        NX1 --- SW1
-        NX1 --- SW2
-        NX2 --- SW1
-        NX2 --- SW2
-        SW1 --- ISE
-        SW1 --- WIN
-        SW1 --- CORP
-        SW2 --- OTHER
+    subgraph HQ["HQ Enterprise LAB"]
+        C1["NXOS-9500v-1"] ---|"vPC planned"| C2["NXOS-9500v-2"]
+        A1["C9K-UADP-01"]
+        A2["C9K-UADP-02"]
+        C1 --- A1
+        C1 --- A2
+        C2 --- A1
+        C2 --- A2
+        A1 --- ISE["Cisco ISE 3.4.0"]
+        A1 --- WIN["Win-SRV-2022"]
+        A2 --- CORP["Windows wired<br/>endpoints"]
+        A2 --- LINUX["Linux_Server-24"]
+        A2 --- MAB["Android_Tablet"]
     end
-    subgraph SECURITY["Enterprise Security Infrastructure"]
-        FTD["Cisco FTD and FDM"]
-        PA["Palo Alto Firewall"]
-        FGT["FortiGate Firewall"]
+    subgraph SEC["Enterprise Firewalls"]
+        FTD["Cisco_FTD"]
+        PA["PaloAlto_FW"]
+        FG["Fortinet_FW"]
     end
-    subgraph EXTERNAL["WAN and Remote Connectivity"]
-        WAN["Simulated Internet and ISP"]
-        C8K["Branch Catalyst 8000V"]
-        BRANCH["Branch LAN"]
-        REMOTE["Remote Windows 11 Endpoint"]
+    subgraph WAN["WAN and Branch LAB"]
+        INT["Simulated<br/>Internet"]
+        XR["xrv9k-ISP"]
+        BR["C8K-Branch"] --- BSW["C9K-SW-Branch"]
+        BSW --- BPC["Branch wired<br/>endpoints"]
+        REM["Remote_Employee_<br/>Win11"] --- INT
+        XR --- BR
     end
-    MGMTSW -.-> NX1
-    MGMTSW -.-> NX2
-    MGMTSW -.-> FTD
-    MGMTSW -.-> PA
-    MGMTSW -.-> FGT
-    NX1 --- FTD
-    NX2 --- PA
-    FGT --- HQ
-    FTD --- WAN
-    PA --- WAN
-    WAN --- C8K
-    C8K --- BRANCH
-    REMOTE -.->|"Planned Secure Client VPN"| WAN
-    PA -.->|"Planned Site-to-Site IPsec"| C8K
+    MSW -.- C1
+    MSW -.- C2
+    MSW -.- FTD
+    MSW -.- PA
+    MSW -.- FG
+    C1 --- FTD
+    C2 --- PA
+    C1 --- FG
+    C2 --- FG
+    FTD --- INT
+    PA --- XR
+    REM -.->|"Planned VPN"| FTD
+    PA -.->|"Planned IPsec"| BR
 ```
 
 ## Dedicated Management Architecture
@@ -60,9 +55,10 @@ flowchart TB
 This is the intended management topology. Interface and VLAN identifiers are omitted; planned device links are not represented as verified.
 
 ```mermaid
+%%{init: {"htmlLabels":false,"flowchart":{"htmlLabels":false,"nodeSpacing":42,"rankSpacing":45,"padding":20,"wrappingWidth":220}}}%%
 flowchart TB
     PC["Management Workstation"]
-    SW["Dedicated Management Switch"]
+    SW["Dedicated Management<br/>Switch"]
     FTD["Cisco FTD Management"]
     NX1["Nexus Core 01"]
     NX2["Nexus Core 02"]
@@ -79,13 +75,14 @@ flowchart TB
 ## Implementation Stage Lifecycle
 
 ```mermaid
+%%{init: {"htmlLabels":false,"flowchart":{"htmlLabels":false,"nodeSpacing":42,"rankSpacing":45,"padding":20,"wrappingWidth":220}}}%%
 flowchart TD
-    A["Stage A - Network Underlay and Foundation"]
-    B["Stage B - Windows Server and Cisco ISE"]
-    C["Stage C - Firewalls and Remote Connectivity"]
-    D["Stage D - ISE Security Policies"]
-    E["Stage E - Upgrade and Migration"]
-    F["Final Enterprise Acceptance"]
+    A["Stage A - Network<br/>Underlay and<br/>Foundation"]
+    B["Stage B - Windows<br/>Server and Cisco ISE"]
+    C["Stage C - Firewalls<br/>and Remote<br/>Connectivity"]
+    D["Stage D - ISE Security<br/>Policies"]
+    E["Stage E - Upgrade and<br/>Migration"]
+    F["Final Enterprise<br/>Acceptance"]
     A --> GA{"Stage A Accepted?"}
     GA -->|"Yes"| B
     GA -->|"No"| A
@@ -106,16 +103,30 @@ flowchart TD
 ## Current Stage A
 
 ```mermaid
+%%{init: {"htmlLabels":false,"flowchart":{"htmlLabels":false,"nodeSpacing":42,"rankSpacing":45,"padding":20,"wrappingWidth":220}}}%%
 flowchart TD
-    A["Stage A - Infrastructure Foundation<br/>2 of 107 LABs accepted"]
-    A --> P1["Phase 01 - Inventory and Recovery<br/>2 of 21 accepted - Current"]
-    P1 --> P2["Phase 02 - Physical and Management Connectivity<br/>0 of 17 accepted"]
-    P2 --> P3["Phase 03 - VLANs and Layer 2<br/>0 of 22 accepted"]
-    P3 --> P4["Phase 04 - Layer 3 and Routing<br/>0 of 21 accepted"]
-    P4 --> P5["Phase 05 - Nexus vPC and Resilience<br/>0 of 26 accepted"]
-    P1 --> L1["A01-LAB-01 - Management Switch<br/>Accepted"]
-    L1 --> L2["A01-LAB-02 - Management Workstation<br/>Accepted"]
-    L2 --> L3["A01-LAB-03 - Nexus Core Switch<br/>Next - Read-only Discovery"]
+    A["Stage A -<br/>Infrastructure<br/>Foundation<br/>2 of 107 LABs accepted"]
+    A --> P1["Phase 01 - Inventory<br/>and Recovery<br/>2 of 21 accepted -<br/>Current"]
+    P1 --> P2["Phase 02 - Physical<br/>and Management<br/>Connectivity<br/>0 of 17 accepted"]
+    P2 --> P3["Phase 03 - VLANs and<br/>Layer 2<br/>0 of 22 accepted"]
+    P3 --> P4["Phase 04 - Layer 3 and<br/>Routing<br/>0 of 21 accepted"]
+    P4 --> P5["Phase 05 - Nexus vPC<br/>and Resilience<br/>0 of 26 accepted"]
+    P1 --> L1["A01-LAB-01 -<br/>Management Switch<br/>Accepted"]
+    L1 --> L2["A01-LAB-02 -<br/>Management Workstation<br/>Accepted"]
+    L2 --> L3["A01-LAB-03 - Nexus<br/>Core Switch<br/>Next - Read-only<br/>Discovery"]
 ```
 
 [A01-LAB-01](../LABs/Stage-A/Phase-01/A01-LAB-01/README.md) | [A01-LAB-02](../LABs/Stage-A/Phase-01/A01-LAB-02/README.md)
+
+## Next LAB - A01-LAB-03
+
+![Original PNETLab management and core detail](PNETLab-Management-LAB.png)
+
+The next read-only inventory targets NXOS-9500v-1. Only the management workstation, management switch and target core are relevant to this view. The next LAB has not started.
+
+```mermaid
+%%{init: {"htmlLabels":false,"flowchart":{"htmlLabels":false,"nodeSpacing":42,"rankSpacing":45,"padding":20,"wrappingWidth":220}}}%%
+flowchart TB
+    PC["MGMT-PC"] --- SW["ISE-MGMT-SW"]
+    SW -.- CORE["NXOS-9500v-1"]
+```
