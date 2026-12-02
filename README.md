@@ -29,7 +29,7 @@ This portfolio showcases selected examples of my personal engineering work, hand
 | Security Focus | Enterprise Wired NAC |
 | Migration | Cisco ISE 3.4 to 3.5 |
 | Project Status | In Progress |
-| Accepted LABs | 1 of 387 |
+| Accepted LABs | 2 of 387 (0.52%) |
 
 ## My Engineering Roadmap
 
@@ -115,9 +115,21 @@ My first accepted LAB covered:
 - Preservation of the original working infrastructure.
 - Controlled recovery environment isolation.
 
+### A01-LAB-02 - Management Workstation Inventory and Configuration Backup
+
+**Status: Completed and Accepted — December 1, 2026**
+
+- Read-only Windows, network adapter and routing inventory.
+- Management connectivity and forwarding baseline verification.
+- Encrypted configuration archive and independent remote SHA-256 verification.
+- Independent backup retention confirmed; detailed Word and PDF runbooks completed privately.
+- Existing management paths preserved without network changes.
+
+[Technical milestone and acceptance boundaries](LABs/Stage-A/Phase-01/A01-LAB-02/README.md)
+
 ### Next LAB
 
-A01-LAB-02 - Management Workstation Inventory and Network Adapter Mapping.
+A01-LAB-03 - Nexus core-switch inventory and protected configuration backup (not started).
 
 ## Project Security
 
@@ -223,22 +235,24 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A["Stage A - Infrastructure Foundation<br/>1 of 107 LABs accepted"]
-    A --> P1["Phase 01 - Inventory and Recovery<br/>1 of 21 accepted - Current"]
+    A["Stage A - Infrastructure Foundation<br/>2 of 107 LABs accepted"]
+    A --> P1["Phase 01 - Inventory and Recovery<br/>2 of 21 accepted - Current"]
     P1 --> P2["Phase 02 - Physical and Management Connectivity<br/>0 of 17 accepted"]
     P2 --> P3["Phase 03 - VLANs and Layer 2<br/>0 of 22 accepted"]
     P3 --> P4["Phase 04 - Layer 3 and Routing<br/>0 of 21 accepted"]
     P4 --> P5["Phase 05 - Nexus vPC and Resilience<br/>0 of 26 accepted"]
     P1 --> L1["A01-LAB-01 - Management Switch<br/>Accepted"]
-    L1 --> L2["A01-LAB-02 - Management Workstation<br/>Next - Read-only Discovery"]
+    L1 --> L2["A01-LAB-02 - Management Workstation<br/>Accepted"]
+    L2 --> L3["A01-LAB-03 - Nexus Core Switch<br/>Next - Read-only Discovery"]
 ```
 
-Stage A: 1/107 accepted. Phase 01: 1/21 accepted.
+Stage A: **2/107 accepted (1.87%)**. Phase 01: **2/21 accepted (9.52%)**. Project: **2/387 accepted (0.52%)**. Updated December 1, 2026.
 
 | LAB | Status | Technical content |
 |---|---|---|
 | A01-LAB-01 | Accepted | [Configuration examples, troubleshooting, recovery, verification and LAB runbook](LABs/Stage-A/Phase-01/A01-LAB-01/README.md) |
-| A01-LAB-02 | Next / planned | [Read-only management workstation inventory and LAB diagram](LABs/Stage-A/Phase-01/A01-LAB-02/README.md) |
+| A01-LAB-02 | Accepted | [Management workstation inventory, backup verification and engineering lessons](LABs/Stage-A/Phase-01/A01-LAB-02/README.md) |
+| A01-LAB-03 | Next / planned | Nexus core-switch inventory and protected backup |
 
 ### Completed LAB recovery topology
 
@@ -258,14 +272,14 @@ flowchart TB
     V -->|"Reconstruction"| R
 ```
 
-### Current technical LAB topology
+### Accepted management workstation topology
 
 ```mermaid
 flowchart TB
-    PC["Management Workstation<br/>Inspect adapters, addressing, routes and DNS"]
+    PC["Management Workstation<br/>Audited adapters, addressing, routes and DNS"]
     M["Existing Management Adapter"]
     W["Separate Workstation Uplink"]
-    R["Recovery Test Adapter<br/>Disabled"]
+    R["Recovery Test Adapter<br/>Isolated"]
     SW["Original Management Switch<br/>Accepted baseline"]
     PC --- M
     PC --- W
