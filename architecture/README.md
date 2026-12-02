@@ -107,14 +107,15 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A["Stage A - Infrastructure Foundation<br/>1 of 107 LABs accepted"]
-    A --> P1["Phase 01 - Inventory and Recovery<br/>1 of 21 accepted - Current"]
+    A["Stage A - Infrastructure Foundation<br/>2 of 107 LABs accepted"]
+    A --> P1["Phase 01 - Inventory and Recovery<br/>2 of 21 accepted - Current"]
     P1 --> P2["Phase 02 - Physical and Management Connectivity<br/>0 of 17 accepted"]
     P2 --> P3["Phase 03 - VLANs and Layer 2<br/>0 of 22 accepted"]
     P3 --> P4["Phase 04 - Layer 3 and Routing<br/>0 of 21 accepted"]
     P4 --> P5["Phase 05 - Nexus vPC and Resilience<br/>0 of 26 accepted"]
     P1 --> L1["A01-LAB-01 - Management Switch<br/>Accepted"]
-    L1 --> L2["A01-LAB-02 - Management Workstation<br/>Next - Read-only Discovery"]
+    L1 --> L2["A01-LAB-02 - Management Workstation<br/>Accepted"]
+    L2 --> L3["A01-LAB-03 - Nexus Core Switch<br/>Next - Read-only Discovery"]
 ```
 
 [A01-LAB-01](../LABs/Stage-A/Phase-01/A01-LAB-01/README.md) | [A01-LAB-02](../LABs/Stage-A/Phase-01/A01-LAB-02/README.md)
