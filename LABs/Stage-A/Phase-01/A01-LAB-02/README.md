@@ -31,7 +31,7 @@ flowchart TB
 | Configuration capture | 13 inventory and configuration files plus integrity manifest |
 | Encrypted archive | Local password-based archive test passed |
 | Remote integrity | Independently retrieved ciphertext matched local SHA-256 and checksum sidecar |
-| Independent backup and password custody | Owner confirmed |
+| Independent backup and password custody | confirmed |
 | Documentation | Detailed Word and PDF engineering runbooks completed and delivered privately |
 
 ## Technical lessons
