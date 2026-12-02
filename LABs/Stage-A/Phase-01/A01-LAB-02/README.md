@@ -44,6 +44,6 @@ flowchart TB
 
 ## Acceptance boundaries
 
-No live Windows restoration or independent extracted-file hash comparison was performed. Off-VM backup retention was owner-confirmed; its hash was not independently tested. Platform lifecycle, time synchronization, DNS, network bridging and effective firewall policy remain deferred review items. This is an educational configuration inventory and backup milestone, not a production security certification or complete system image.
+No live Windows restoration or independent extracted-file hash comparison was performed. Off-VM backup retention was confirmed; its hash was not independently tested. Platform lifecycle, time synchronization, DNS, network bridging and effective firewall policy remain deferred review items. This is an educational configuration inventory and backup milestone, not a production security certification or complete system image.
 
 Next: A01-LAB-03 — Nexus core-switch inventory and protected configuration backup. The next laboratory has not started.
