@@ -289,3 +289,12 @@ flowchart TB
 
 Configuration examples use sanitized documentation values. Actual recovery archives, credentials and operational configurations are excluded.
 
+
+## My Original PNETLab LAB Topology
+
+This is my original PNETLab enterprise LAB environment, including management infrastructure, enterprise switching, identity services, multi-vendor firewalls, WAN and branch connectivity. Wireless components shown are outside the current wired NAC implementation scope.
+
+![My Original PNETLab LAB Topology](architecture/PNETLab-Enterprise-LAB.png)
+
+[View full-resolution LAB topology](architecture/PNETLab-Enterprise-LAB.png)
+
