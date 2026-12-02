@@ -1,4 +1,4 @@
-# My Enterprise Architecture
+# My Enterprise LAB Architecture
 
 The following diagram represents my intended enterprise architecture, including planned components. Exact forwarding paths, addressing, interface assignments and security policies remain subject to LAB validation.
 
